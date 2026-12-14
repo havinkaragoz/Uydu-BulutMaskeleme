@@ -78,13 +78,21 @@ Hedef tutmazsa sonuç olduğu gibi yazılır ve nedeni tartışılır.
 - **Dosya:** `notebooks/02_eda.ipynb`
 - **Elimizde ne olacak:** Rapora girecek 4 grafik. Beşincisi (kar/bulut parlaklığı) Adım 3'ten sonra çizilir.
 - **Bitti sayılır:** Grafikler `figurler/` klasöründe ve her biri için bir cümlelik yorum yazılınca.
+- **Sonuç (tamamlandı):**
+  - Gerçek piksellerin %47,2'si bulut; sınıflar dengeli. Siyah kenar %7,0 ve içinde bulut işareti yok.
+  - Parçaların %25,0'ı (4.088) tamamen bulutsuz, %21,6'sı (3.530) tamamen bulutlu, %53,4'ü (8.726) karışık. Otsu'nun tek sınıflı parçalarda zorlanması beklenir.
+  - Sahnelerin bulut oranı %0 ile %100 arasında değişiyor; bu yüzden sonuçlar sahne bazında da raporlanmalı.
+  - Bant dağılımlarında bulut ve yer için ayrı iki tepe yok, değerler uzun bir kuyrukla birbirine karışıyor; tek eşiğin işi zor görünüyor.
 
 #### Adım 3: Karlı sahneleri belirleme
 - **Soru:** Hangi sahnelerde kar var?
 - **Yapılacak:** Onaylanmış 6 sahnenin yanına 5 aday sahneye **gözle** bakılır. Kar görünüyor ve maske "bulut değil" diyorsa listeye eklenir. Sonra kar/bulut parlaklık grafiği çizilir.
 - **Dosya:** `notebooks/03_karli_sahneler_ve_bolme.ipynb`
 - **Elimizde ne olacak:** `karli_sahneler.json` ve 5. grafik.
-- **Bitti sayılır:** 5 adayın hepsi için karar verilince. Sayı hedefi yok, gördüğümüz neyse o.
+- **Yeni adaylar (Adım 2'den):** 006248, 031001, 044017 ve 048019 da incelenecek. Az bulutlular ve enlem ya da mevsim olarak kar beklenebilir.
+- **Dikkat:** Aday listesi ham parlaklıkla çıkarılmıştı. Kışın güneş alçakta olduğu için kar daha karanlık görünüp gözden kaçmış olabilir. Enlem ve güneş açısı MTL dosyalarından okunup adaylara bakılırken kullanılacak.
+- **Dikkat:** Onaylı karlı sahnelerde neredeyse hiç bulut yok (%0–3,5). Bu yüzden orada IoU anlamlı değil, **yanlış alarm oranına** bakılacak.
+- **Bitti sayılır:** Bütün adaylar için karar verilince. Sayı hedefi yok, gördüğümüz neyse o.
 
 #### Adım 4: Veriyi 5 kata bölme
 - **Soru:** Modeli hiç görmediği yerlerde nasıl test ederiz?
@@ -218,7 +226,7 @@ Hedef tutmazsa sonuç olduğu gibi yazılır ve nedeni tartışılır.
 - [x] GitHub reposu ve proje klasörü
 - [x] Adım 1: kod yazıldı, yapay veriyle test edildi
 - [x] Adım 1: Colab'da gerçek veriyle çalıştırıldı
-- [ ] Adım 2: EDA grafikleri
+- [x] Adım 2: EDA grafikleri
 - [ ] Adım 3: Karlı sahne listesi
 - [ ] Adım 4: 5 katlı bölme
 - [ ] Adım 5: .npy dönüşümü

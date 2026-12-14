@@ -69,3 +69,17 @@ def gorsel_rgb(x, gecerli):
     # Siyah kenar siyah kalsın
     rgb[~gecerli] = 0
     return rgb
+
+
+# Uzun sahne kimliğini kısaltır: LC08_L1TP_028001_20160611_... -> 028001_20160611
+def sahne_kisa(sahne):
+    parcalar = sahne.split("_")
+    return parcalar[2] + "_" + parcalar[3]
+
+
+# Ham piksel değerini yansımaya çevirir: yüzey gelen güneş ışığının ne kadarını geri yolluyor?
+# (0 = hiç, 1 = hepsi). Güneş alçaktayken aynı kar daha karanlık görünür; sinüse bölmek bunu düzeltir
+# ve farklı tarihlerdeki sahneleri karşılaştırılabilir yapar.
+# 0.00002 ve 0.1, Landsat 8 Collection 1 verisinin standart dönüşüm katsayılarıdır.
+def yansima(ham, gunes_acisi):
+    return (np.asarray(ham, dtype=np.float32) * 2e-5 - 0.1) / np.sin(np.radians(gunes_acisi))
