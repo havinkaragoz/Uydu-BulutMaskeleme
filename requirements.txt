@@ -1,0 +1,21 @@
+# Projenin ihtiyaç duyduğu kütüphaneler. Kurulum: pip install -r requirements.txt
+# Sürüm numaraları proje bitince, Colab'da gerçekten kullanılan sürümlere göre eklenecek.
+
+# Sayısal diziler: görüntüler bilgisayarda sayı tablosu olarak tutulur
+numpy
+# Tablolar ve CSV dosyaları
+pandas
+# Görüntü dosyalarını (TIF) açmak için
+pillow
+# config.yaml dosyasını okumak için
+pyyaml
+# Uzun işlemlerde ilerleme çubuğu göstermek için
+tqdm
+# Veri setini Kaggle'dan indirmek için
+kagglehub
+# Grafik çizmek için (Adım 2'den itibaren)
+matplotlib
+# Otsu eşikleme ve morfolojik işlemler için (Adım 6'dan itibaren)
+scikit-image
+# U-Net modelini kurmak ve eğitmek için (Adım 7'den itibaren)
+torch

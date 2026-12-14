@@ -1,0 +1,22 @@
+# Projenin bütün ayarları burada durur.
+# Bir ayarı değiştirmek için notebook'ları tek tek gezmek yerine sadece bu dosya düzenlenir.
+# Yeni adımlara geçtikçe (baseline, U-Net) o adımların ayarları da buraya eklenecek.
+
+# Rastgelelik sabiti: aynı kod her çalıştığında aynı sonucu versin diye
+seed: 42
+
+yollar:
+  # Küçük sonuç dosyalarının duracağı Google Drive klasörü (Colab kapansa da silinmez)
+  proje: /content/drive/MyDrive/GI39_bulut
+
+veri:
+  # 95-Cloud veri setinin Kaggle'daki adı; indirirken kullanılır
+  kaggle_adi: sorour/95cloud-cloud-segmentation-on-satellite-images
+  # İndirilen verinin içinde parçaların bulunduğu klasör
+  alt_klasor: 95-cloud_training_only_additional_to38-cloud
+  # Boş olmayan parçaların listesi (veri setiyle birlikte gelir)
+  dolu_liste: training_patches_95-cloud_nonempty.csv
+  # Her parçanın kenar uzunluğu (piksel); denetimde boyut kontrolü için kullanılır
+  parca_boyutu: 384
+  # Bundan az parçası olan sahneler hatalı tekil parça sayılır (normal sahnede 361-420 parça var)
+  en_az_parca: 10

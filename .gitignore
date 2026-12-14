@@ -1,0 +1,28 @@
+# Kişisel bilgi içeren proje rehberi: repoya gitmesin
+GI39_Proje_*.md
+
+# Büyük veri dosyaları: README'de indirme yöntemi anlatılacak
+*.TIF
+*.tif
+*.npy
+*.tar.gz
+veri/
+
+# Model ağırlıkları: büyük oldukları için repoda tutulmaz
+*.pt
+*.pth
+
+# Kaggle giriş anahtarı ve gizli ayarlar: asla paylaşılmamalı
+kaggle.json
+.env
+
+# Python ve Jupyter'in ürettiği geçici dosyalar
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Araçların ve işletim sisteminin yerel dosyaları
+.vscode/
+Thumbs.db
+desktop.ini
