@@ -8,14 +8,16 @@ Havin Karagöz — 240291019 — Görüntü İşleme, 2026–2027 Güz
 
 ## Sonuçlar (5 katlı çapraz doğrulama, ortalama ± std)
 
-| Yöntem | IoU | Dice | Karlı sahnede yanlış alarm |
-|---|---|---|---|
-| B2 Sabit eşik + morfoloji | 0,550 ± 0,131 | 0,703 ± 0,110 | %62,2 |
-| R2 Random Forest + morfoloji | 0,673 ± 0,101 | 0,801 ± 0,073 | %34,0 |
-| **U-Net-small (A0) + morfoloji (seçilen)** | **0,718 ± 0,083** | **0,834 ± 0,056** | **%23,8** |
-| U-Net-small + artırma + Dice (ek) | 0,738 ± 0,105 | 0,846 ± 0,071 | %23,5 |
+| Yöntem | IoU (bulut) | Dice | IoU (bulut değil) | mIoU | Accuracy | Karlı sahnede accuracy | Karlı sahnede yanlış alarm |
+|---|---|---|---|---|---|---|---|
+| B2 Sabit eşik + morfoloji | 0,550 ± 0,131 | 0,703 ± 0,110 | 0,471 | 0,511 | %67,9 ± 10,3 | %52,3 | %62,2 |
+| R2 Random Forest + morfoloji | 0,673 ± 0,101 | 0,801 ± 0,073 | 0,673 | 0,673 | %80,1 ± 9,5 | %72,6 | %34,0 |
+| **U-Net-small (A0) + morfoloji (seçilen)** | **0,718 ± 0,083** | **0,834 ± 0,056** | **0,712** | **0,715** | **%83,4 ± 6,8** | **%80,3** | **%23,8** |
+| U-Net-small + artırma + Dice (ek) | 0,738 ± 0,105 | 0,846 ± 0,071 | 0,738 | 0,738 | %84,9 ± 7,2 | %80,3 | %23,5 |
 
-Son test seti (4 sahne, en sonda bir kez): U-Net 0,619 ± 0,032, Random Forest 0,598, eşikleme 0,412 IoU.
+Accuracy: siyah kenar hariç doğru sınıflandırılan piksellerin oranı. Bölütlemede ana ölçüt IoU'dur; accuracy tamamlayıcı bilgidir. Sınıf bazlı tablolar: `sonuclar/tablolar/sinif_bazli_cv.csv` ve `sinif_bazli_son_test.csv` (`PYTHONPATH=analiz python analiz/sinif_bazli.py`).
+
+Son test seti (4 sahne, en sonda bir kez): IoU — U-Net 0,619 ± 0,032, Random Forest 0,598, eşikleme 0,412; accuracy — U-Net %79,5, Random Forest %77,7, eşikleme %53,3.
 Hedeflerden "eşiklemeye göre +0,10 IoU" ve "karda yanlış alarmı yarıya indirme" tuttu; "IoU ≥ 0,80" tutmadı (nedenleri raporda).
 
 Ayrıntılar: final raporu (`rapor/`), veri envanteri ve `sonuclar/` klasörü. Seçimler (eşik, morfoloji yarıçapı) her kat için doğrulamada yapıldı: `sonuclar/tablolar/*_secimler.csv`.

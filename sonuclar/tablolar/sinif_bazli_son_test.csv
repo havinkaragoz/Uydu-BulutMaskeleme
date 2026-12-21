@@ -1,0 +1,6 @@
+yontem,accuracy_ort,accuracy_std,karli_accuracy_ort,IoU_bulut,IoU_bulut_degil,mIoU
+B3 Otsu,0.5523,0.0,0.4998,0.3075,0.4412,0.3744
+B2 Sabit eşik + morfoloji,0.5327,0.0252,0.3027,0.4124,0.2786,0.3455
+R2 Random Forest + morfoloji,0.777,0.0282,0.8095,0.5975,0.6601,0.6288
+A0 U-Net + morfoloji,0.7946,0.0235,0.8858,0.6195,0.6896,0.6545
+A2 U-Net + morfoloji,0.8166,0.0149,0.9171,0.6485,0.7216,0.6851
