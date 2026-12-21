@@ -17,5 +17,9 @@ kagglehub
 matplotlib
 # Otsu eşikleme ve morfolojik işlemler için (Adım 6'dan itibaren)
 scikit-image
+# Random Forest baseline'ı için (Adım 6)
+scikit-learn
+# Veri setini ve notebook'ları Kaggle'dan yönetmek için
+kaggle
 # U-Net modelini kurmak ve eğitmek için (Adım 7'den itibaren)
 torch
