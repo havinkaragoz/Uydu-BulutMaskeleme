@@ -5,6 +5,7 @@
 | Veri | Kaynak URL | Lisans / izin | Kullanım |
 |---|---|---|---|
 | 95-Cloud (ek sahneler) | https://www.kaggle.com/datasets/sorour/95cloud-cloud-segmentation-on-satellite-images | CC0: Public Domain (Kaggle sayfası, Metadata → License) | Ana veri: eğitim, doğrulama, test |
+| L8 Biome, kar/buz biyomu (12 sahne) | https://huggingface.co/datasets/torchgeo/l8biome (TorchGeo kopyası, `snow_ice.tar.gz`); asıl kaynak USGS: https://doi.org/10.5066/F7251GDH | ABD kamu malı (USGS verisi) | Ek deney: SWIR bandının katkısı |
 | 95-Cloud yazar atfı | Veri setiyle gelen `bibtex.txt` | — | Mohajerani ve Saeedi (2021) olarak kaynak gösterildi |
 
 - Görüntüler Landsat 8 OLI, 30 m çözünürlüklü uydu görüntüleridir. **Kişisel veri içermez.**
@@ -61,3 +62,11 @@ Bölme **sahne grubu** bazındadır: aynı yörüngede (path) aynı gün çekile
 
 Her çapraz doğrulama turunda: kat *k* test, kat *(k+1) mod 5* doğrulama, kalan 3 kat eğitim (≈ %57 / %19 / %19 + %7 son test).
 Son test seti (013002_20160720, 030038_20161218, 030041_20161218, 033036_20170804) bütün kararlar verildikten sonra yalnızca bir kez değerlendirildi.
+
+## 6. Ek veri: L8 Biome (SWIR deneyi)
+
+- 12 kar/buz sahnesi, her biri 11 bant (B1–B11), uint8, ~8.500 × 8.500 piksel, 30 m.
+- Maske değerleri (kontrol edildi): 0 dolgu, 64 bulut gölgesi, 128 açık, 192 ince bulut, 255 bulut. İkili etiket: bulut = {192, 255}; bulut değil = {64, 128}; dolgu (0) geçersiz.
+- Üst üste binmeyen 384×384 parçalar; %20'den fazlası dolgu olan parçalar atıldı → **3.149 parça**, geçerli piksellerin %36,8'i bulut.
+- Bölme: sahne bazlı 3 kat (her katta 4 sahne test; kalan 8 sahneden 2'si doğrulama, 6'sı eğitim). Katlar: `sonuclar/tablolar/swir_katlar.json`.
+- Girdi bantları: B4, B3, B2, B5 (4 bant) ve + B6 SWIR-1 (5 bant).

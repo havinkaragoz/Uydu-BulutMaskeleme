@@ -1,25 +1,27 @@
 # Projenin ihtiyaç duyduğu kütüphaneler. Kurulum: pip install -r requirements.txt
-# Sürüm numaraları proje bitince, Colab'da gerçekten kullanılan sürümlere göre eklenecek.
+# Sürümler, deneylerin çalıştırıldığı Kaggle Notebooks ortamında kullanılan sürümlerdir
+# (Python 3.13.16, CUDA 13.0, NVIDIA Tesla T4).
 
 # Sayısal diziler: görüntüler bilgisayarda sayı tablosu olarak tutulur
-numpy
+numpy==2.1.3
 # Tablolar ve CSV dosyaları
-pandas
+pandas==2.3.3
 # Görüntü dosyalarını (TIF) açmak için
-pillow
+pillow==13.0.0
 # config.yaml dosyasını okumak için
 pyyaml
 # Uzun işlemlerde ilerleme çubuğu göstermek için
 tqdm
-# Veri setini Kaggle'dan indirmek için
+# Veri setini Kaggle'dan indirmek ve notebook'ları Kaggle'da çalıştırmak için
 kagglehub
-# Grafik çizmek için (Adım 2'den itibaren)
-matplotlib
-# Otsu eşikleme ve morfolojik işlemler için (Adım 6'dan itibaren)
-scikit-image
-# Random Forest baseline'ı için (Adım 6)
-scikit-learn
-# Veri setini ve notebook'ları Kaggle'dan yönetmek için
 kaggle
-# U-Net modelini kurmak ve eğitmek için (Adım 7'den itibaren)
-torch
+# Grafik çizmek için
+matplotlib
+# Otsu eşikleme ve morfolojik işlemler için
+scikit-image==0.25.2
+# Random Forest baseline'ı için
+scikit-learn==1.6.1
+# U-Net modelini kurmak ve eğitmek için
+torch==2.11.0
+# SWIR deneyi: L8 Biome GeoTIFF dosyalarını okumak için
+rasterio==1.5.2
