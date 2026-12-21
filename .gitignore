@@ -13,7 +13,7 @@ veri/
 *.pth
 
 # Kaggle giriş anahtarı ve gizli ayarlar: asla paylaşılmamalı
-kaggle.json
+kaggle*.json
 .env
 
 # Python ve Jupyter'in ürettiği geçici dosyalar
@@ -26,3 +26,7 @@ __pycache__/
 .vscode/
 Thumbs.db
 desktop.ini
+
+# İstisnalar: seçilen U-Net modelleri (5 x 7,5 MB) ve küçük analiz dizisi repoda tutulur
+!modeller/A0_fold*.pt
+!sonuclar/tablolar/bant_histogram.npy

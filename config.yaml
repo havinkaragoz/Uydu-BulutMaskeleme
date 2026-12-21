@@ -23,7 +23,8 @@ veri:
 
 kar:
   # Sahneler kısa kimlikle yazılır: yörünge+sıra ve çekim tarihi (ör. 028001_20160611)
-  # Daha önce gözle doğrulanmış karlı sahneler
+  # Gözle doğrulanmış karlı sahneler (Adım 3 tamamlandı: 6 eski + 11 yeni = 17 sahne).
+  # Karar ölçütü: görüntüde kar/buz var ve maske o alana "bulut değil" diyor.
   onayli:
     - "028001_20160611"
     - "055012_20160421"
@@ -31,18 +32,31 @@ kar:
     - "048016_20160420"
     - "013002_20160720"
     - "064018_20160420"
-  # Adım 3'te gözle bakılacak sahneler; ilk 5'i parlaklık oranından, son 4'ü Adım 2'den geldi
-  aday:
     - "066011_20160520"
     - "018247_20160520"
     - "035031_20160120"
     - "066012_20160520"
     - "065017_20161020"
     - "006248_20160820"
-    - "031001_20160920"
+    - "031001_20160920"   # güneş açısı 8°, düşük güvenle eklendi
     - "044017_20160220"
+    - "044027_20160220"
+    - "044030_20160220"
+    - "061009_20160720"
+  # Gözle bakılıp karlı OLMADIĞINA karar verilen adaylar (kayıt için)
+  reddedilen:
     - "048019_20160420"
+    - "022006_20160820"   # sahne neredeyse tamamen bulut
+    - "026031_20161222"
+    - "049024_20161020"
+    - "055014_20160320"   # sahne neredeyse tamamen bulut
   # Güneş açısına göre düzeltilmiş yansıması bundan yüksek pikseller "parlak" sayılır (0-1 arası)
   parlak_yansima: 0.35
   # Bulutsuz piksellerinin en az bu kadarı parlak olan sahneler de otomatik aday olur
   en_az_parlak_oran: 0.05
+
+bolme:
+  # Son test seti (~%5-7) en baştan ayrılır ve en sona kadar kullanılmaz (kat = -1)
+  son_test_orani: 0.05
+  # Kalan veri sahne grubu (yörünge + tarih) bazında 5 kata bölünür
+  kat_sayisi: 5

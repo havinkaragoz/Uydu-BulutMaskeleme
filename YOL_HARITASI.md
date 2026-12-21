@@ -227,15 +227,18 @@ Hedef tutmazsa sonuç olduğu gibi yazılır ve nedeni tartışılır.
 - [x] Adım 1: kod yazıldı, yapay veriyle test edildi
 - [x] Adım 1: Colab'da gerçek veriyle çalıştırıldı
 - [x] Adım 2: EDA grafikleri
-- [ ] Adım 3: Karlı sahne listesi
-- [ ] Adım 4: 5 katlı bölme
-- [ ] Adım 5: .npy dönüşümü
-- [ ] Adım 6: Baseline sonuçları
-- [ ] Adım 7: U-Net-small ve süre ölçümü
-- [ ] Adım 8: Ablasyon
-- [ ] Adım 9: 5 katlı çapraz doğrulama
-- [ ] Adım 10: Hata analizi
-- [ ] Adım 11: Klasik özellikler
-- [ ] Adım 12: SWIR deneyi
-- [ ] Adım 13: Teslim paketi
-- [ ] Adım 14: Final raporu
+- [x] Adım 3: Karlı sahne listesi
+- [x] Adım 4: 5 katlı bölme
+- [x] Adım 5: .npy dönüşümü
+- [x] Adım 6: Baseline sonuçları
+- [x] Adım 7: U-Net-small ve süre ölçümü
+- [x] Adım 8: Ablasyon
+- [x] Adım 9: 5 katlı çapraz doğrulama
+- [x] Adım 10: Hata analizi
+- [ ] Adım 11: Klasik özellikler (zaman kısıtı nedeniyle yapılmadı)
+- [ ] Adım 12: SWIR deneyi (zaman kısıtı nedeniyle yapılmadı)
+- [x] Adım 13: Teslim paketi
+- [x] Adım 14: Final raporu
+
+
+**Not (21 Aralık 2026):** Tek günlük teslim süresi nedeniyle deneyler Colab yerine Kaggle Notebooks'ta script olarak çalıştırıldı; U-Net en fazla 12 tur eğitildi. Ayrıntılar README ve final raporunda.
