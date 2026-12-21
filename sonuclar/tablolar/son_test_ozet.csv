@@ -1,0 +1,11 @@
+,,IoU,IoU,Dice,Dice,Precision,Precision,Recall,Recall,MacroF1,MacroF1,YanlisAlarm,YanlisAlarm
+,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+kapsam,yontem,,,,,,,,,,,,
+genel,A0 U-Net + morfoloji,0.619,0.032,0.765,0.025,0.748,0.066,0.795,0.094,0.79,0.023,0.206,0.091
+genel,A2 U-Net + morfoloji,0.649,0.031,0.786,0.023,0.776,0.049,0.806,0.086,0.812,0.015,0.175,0.067
+genel,B2 Sabit eşik + morfoloji,0.412,0.093,0.579,0.102,0.465,0.026,0.807,0.251,0.502,0.045,0.668,0.188
+genel,R2 Random Forest + morfoloji,0.598,0.088,0.745,0.074,0.727,0.087,0.807,0.186,0.77,0.038,0.245,0.121
+karli,A0 U-Net + morfoloji,0.003,0.002,0.006,0.004,0.003,0.002,0.286,0.165,0.472,0.021,0.114,0.07
+karli,A2 U-Net + morfoloji,0.003,0.003,0.006,0.005,0.003,0.003,0.302,0.259,0.481,0.01,0.082,0.038
+karli,B2 Sabit eşik + morfoloji,0.001,0.0,0.002,0.0,0.001,0.0,0.838,0.222,0.228,0.073,0.698,0.122
+karli,R2 Random Forest + morfoloji,0.003,0.001,0.006,0.002,0.003,0.001,0.636,0.379,0.448,0.035,0.19,0.119
