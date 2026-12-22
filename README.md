@@ -20,7 +20,7 @@ Accuracy: siyah kenar hariç doğru sınıflandırılan piksellerin oranı. Böl
 Son test seti (4 sahne, en sonda bir kez): IoU — U-Net 0,619 ± 0,032, Random Forest 0,598, eşikleme 0,412; accuracy — U-Net %79,5, Random Forest %77,7, eşikleme %53,3.
 Hedeflerden "eşiklemeye göre +0,10 IoU" ve "karda yanlış alarmı yarıya indirme" tuttu; "IoU ≥ 0,80" tutmadı (nedenleri raporda).
 
-Ayrıntılar: final raporu (`rapor/`), veri envanteri ve `sonuclar/` klasörü. Seçimler (eşik, morfoloji yarıçapı) her kat için doğrulamada yapıldı: `sonuclar/tablolar/*_secimler.csv`.
+Ayrıntılar: final raporu (`rapor/240291019_HavinKaragoz_GI39_FinalRaporu.pdf`), veri envanteri ve `sonuclar/` klasörü. Seçimler (eşik, morfoloji yarıçapı) her kat için doğrulamada yapıldı: `sonuclar/tablolar/*_secimler.csv`.
 
 ## Ek deneyler
 

@@ -1,13 +1,23 @@
-# Projenin bütün ayarları burada durur.
-# Bir ayarı değiştirmek için notebook'ları tek tek gezmek yerine sadece bu dosya düzenlenir.
-# Yeni adımlara geçtikçe (baseline, U-Net) o adımların ayarları da buraya eklenecek.
+# Projenin bütün ayarları burada durur: veri, bölme, baseline'lar, U-Net ve ek deneyler.
+# Değerler, sonuçları üreten Kaggle script'lerinde (kaggle/ klasörü) kullanılan değerlerin aynısıdır.
+# Kat başına doğrulamada SEÇİLEN değerler (eşik, morfoloji yarıçapı) ayrıca sonuclar/tablolar/*_secimler.csv dosyalarındadır.
 
 # Rastgelelik sabiti: aynı kod her çalıştığında aynı sonucu versin diye
 seed: 42
 
 yollar:
-  # Küçük sonuç dosyalarının duracağı Google Drive klasörü (Colab kapansa da silinmez)
-  proje: /content/drive/MyDrive/GI39_bulut
+  # Deneyler Kaggle Notebooks'ta çalıştırıldı; veri seti girdi olarak eklenince bu klasörde görünür
+  kaggle_veri: /kaggle/input/95cloud-cloud-segmentation-on-satellite-images
+  # Kaggle'da çıktıların yazıldığı klasör (iş bitince "Output" olarak indirilebilir)
+  kaggle_cikti: /kaggle/working
+  # Bütün parçaların toplandığı diziler (X.npy: 4 bant, Y.npy: maske); her oturumda yeniden üretilir
+  gecici_veri: /tmp/veri
+  # Repodaki küçük dosyalar
+  veri_listeleri: veri_listeleri
+  sonuclar: sonuclar
+  modeller: modeller
+  # İlk iki adım (01, 02 notebook'ları) Colab'da çalıştırıldı; o sırada kullanılan Drive klasörü
+  colab_drive: /content/drive/MyDrive/GI39_bulut
 
 veri:
   # 95-Cloud veri setinin Kaggle'daki adı; indirirken kullanılır
@@ -56,7 +66,92 @@ kar:
   en_az_parlak_oran: 0.05
 
 bolme:
-  # Son test seti (~%5-7) en baştan ayrılır ve en sona kadar kullanılmaz (kat = -1)
+  # Son test seti en baştan ayrılır ve en sona kadar kullanılmaz (kat = -1).
+  # Hedef %5'ti; sahne grupları bölünemediği için gerçekleşen %7,0 (1.145 parça, 4 sahne)
   son_test_orani: 0.05
   # Kalan veri sahne grubu (yörünge + tarih) bazında 5 kata bölünür
   kat_sayisi: 5
+  # Kat k test, kat (k+1) mod 5 doğrulama, kalan 3 kat eğitim
+  dogrulama_kati: "(k + 1) mod 5"
+  # Sonuç dosyası: veri_listeleri/bolme.csv (kod: src/bolme.py)
+
+metrikler:
+  # Metrikler parça parça ortalanmaz: test katındaki bütün geçerli pikseller birlikte sayılır
+  # Siyah kenar (dört bandın da 0 olduğu pikseller) hariç tutulur
+  gecerli_piksel: "dört banttan en az biri > 0"
+  # Rapor: her kat ayrı hesaplanır, 5 katın ortalaması ± standart sapması verilir
+
+esikleme:
+  # Parlaklık = (kırmızı + yeşil + mavi) / 3, ham 16 bit değer
+  # B1 sabit eşik: T, doğrulama katında 64'lük adımlarla taranır, IoU'yu en büyük yapan seçilir
+  esik_adim: 64
+  # B3 Otsu: her parça için ayrı eşik; 100'den az geçerli pikseli olan parça "bulut yok" sayılır
+  otsu_en_az_piksel: 100
+  # B2 / B4 morfoloji: açma + kapama, disk yarıçapı doğrulamada bu adaylardan seçilir
+  morfoloji_yaricaplari: [1, 2, 3]
+
+random_forest:
+  # Piksel başına 7 özellik: kırmızı, yeşil, mavi, NIR, parlaklık, beyazlık, NDVI
+  ozellikler: [kirmizi, yesil, mavi, nir, parlaklik, beyazlik, ndvi]
+  # Eğitim katlarından 1.000 parça x 200 geçerli piksel = 200.000 piksel
+  egitim_parca: 1000
+  parca_basina_piksel: 200
+  n_estimators: 50
+  max_depth: 16
+  # Olasılık eşiği ve morfoloji yarıçapı doğrulama katından rastgele 300 parçada seçilir
+  esik_adaylari: [0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70]
+  esik_secim_parca: 300
+  normalizasyon: yok   # karar ağaçları ölçekten etkilenmez
+
+unet:
+  # Mimari: 4 seviyeli kodlayıcı 16-32-64-128 filtre, dipte 256; 1.942.721 parametre (4 kanal)
+  giris_kanal: 4
+  taban_filtre: 16
+  # Normalizasyon: bant başına z-skor; istatistik her kat için yalnız eğitim katlarından, 500 parça, siyah kenar hariç
+  istatistik_parca: 500
+  # Eğitim
+  optimizer: adam
+  ogrenme_hizi: 0.001
+  lr_azaltma: {yontem: ReduceLROnPlateau, faktor: 0.5, sabir: 3}
+  batch: 16
+  en_fazla_tur: 12          # zaman kısıtı nedeniyle (ilk plan 50 idi)
+  erken_durdurma_sabri: 3   # doğrulama kaybı bu kadar tur iyileşmezse durur (ilk plan 10 idi)
+  karisik_hassasiyet: true  # AMP, NVIDIA T4
+  num_workers: 4
+  # Olasılık eşiği ve morfoloji yarıçapı doğrulama katında seçilir
+  esik_adaylari: [0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70]
+  morfoloji_yaricaplari: [1, 2, 3]
+  # Veri artırma (yalnız eğitim kümesinde): parlaklık ±%10, 90° döndürme, yatay/dikey aynalama
+  artirma: {parlaklik: 0.10, dondurme: true, aynalama: true}
+  # Ablasyon (kat 0): seçim doğrulama IoU'suna göre
+  ablasyon:
+    A0: {artirma: false, kayip: BCE}
+    A1: {artirma: true,  kayip: BCE}
+    A2: {artirma: true,  kayip: BCE+Dice}
+    A3: "seçilen + morfolojik temizlik"
+  secilen: A0   # + morfoloji (A3); 5 katta değerlendirildi
+
+ek_deneyler:
+  klasik_ozellikler:
+    # Parlaklık, beyazlık, NDVI ek kanal olarak eklenir (4 -> 7 kanal); diğer her şey seçilen A0 ile aynı
+    giris_kanal: 7
+    kat_sayisi: 5
+  swir_l8biome:
+    kaynak: https://huggingface.co/datasets/torchgeo/l8biome/resolve/main/snow_ice.tar.gz
+    sahne_sayisi: 12
+    # Dosyadaki bant sırası B1..B11; kullanılanlar: B4 kırmızı, B3 yeşil, B2 mavi, B5 NIR, B6 SWIR-1
+    bantlar_4: [B4, B3, B2, B5]
+    bantlar_5: [B4, B3, B2, B5, B6]
+    # Maske: 0 dolgu, 64 gölge, 128 açık, 192 ince bulut, 255 bulut -> bulut = {192, 255}
+    bulut_degerleri: [192, 255]
+    parca_boyutu: 384
+    en_fazla_dolgu: 0.20
+    # Sahne bazlı 3 kat: her katta 4 sahne test; kalan 8 sahneden 2'si doğrulama, 6'sı eğitim
+    kat_sayisi: 3
+    dogrulama_sahne: 2
+  tta:
+    # 8 yön: 4 döndürme x aynalama; olasılıklar geri çevrilip ortalanır
+    yon_sayisi: 8
+  ensemble:
+    # Son test setinde 5 katın modellerinin olasılık ortalaması; eşik = katlarda seçilen eşiklerin ortalaması
+    model_sayisi: 5
